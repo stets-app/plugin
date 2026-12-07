@@ -24,6 +24,7 @@ Checked as far as the install or the sign-in; a chat through it not tried yet:
 |---|---|
 | Claude Code, as a plugin | `claude plugin marketplace add stets-app/plugin`, then `claude plugin install stets@stets` (installs) |
 | Codex | `codex mcp add stets --url https://stets.app/mcp`, then `codex mcp login stets` (the sign-in completes) |
+| Antigravity CLI (`agy`) | `agy plugin install https://github.com/stets-app/plugin` (installs the skill and the MCP server), then sign in: `/plugin`, Stets, Sign in |
 
 Not tried with Stets yet (from each app's own docs):
 
@@ -31,7 +32,7 @@ Not tried with Stets yet (from each app's own docs):
 |---|---|
 | VS Code (Copilot) | Command Palette → MCP: Add Server → HTTP, URL `https://stets.app/mcp` |
 | Cursor | Settings → MCP → add a server with the URL `https://stets.app/mcp` |
-| Gemini CLI | `gemini extensions install https://github.com/stets-app/plugin` |
+| Gemini CLI (since June 2026 only with a paid API key; Google points everyone else to the Antigravity CLI) | `gemini extensions install https://github.com/stets-app/plugin` |
 | Any other app with MCP | a remote MCP server (Streamable HTTP) at `https://stets.app/mcp`, with OAuth |
 
 Step by step, with pictures: [stets.app/start](https://stets.app/start).
@@ -46,8 +47,9 @@ Step by step, with pictures: [stets.app/start](https://stets.app/start).
 
 | File | Read by |
 |---|---|
-| `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `.mcp.json` | Claude Code, VS Code |
-| `plugin.json`, `mcp.json` ([Agent Plugins](https://agent-plugins.org) 1.0) | Cursor, VS Code, OpenAI |
+| `.claude-plugin/plugin.json`, `.claude-plugin/icon.png`, `.claude-plugin/marketplace.json`, `.mcp.json` | Claude Code, Claude's directory, VS Code |
+| `plugin.json`, `mcp.json` ([Agent Plugins](https://agent-plugins.org) 1.0) | Cursor, VS Code, OpenAI, Antigravity |
+| `mcp_config.json` | Antigravity (its own format for the MCP server) |
 | `gemini-extension.json` | Gemini CLI |
 | `skills/stets/SKILL.md` | the apps that load skills: the order of work (connect, find the site, read the guide, change, preview, publish on a yes) |
 

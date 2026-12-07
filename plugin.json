@@ -1,8 +1,10 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "stets",
-  "version": "0.1.1",
+  "displayName": "Stets",
+  "version": "0.1.2",
   "description": "A website builder without a dashboard. Your own AI builds your site.",
+  "logo": "assets/icon.svg",
   "author": {
     "name": "Stets",
     "url": "https://stets.app"

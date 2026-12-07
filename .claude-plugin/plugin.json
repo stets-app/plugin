@@ -1,15 +1,16 @@
 {
   "name": "stets",
   "displayName": "Stets",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "A website builder without a dashboard. Your own AI builds your site.",
   "author": { "name": "Stets", "url": "https://stets.app" },
   "homepage": "https://stets.app",
   "repository": "https://github.com/stets-app/plugin",
   "license": "MIT",
   "keywords": ["website", "website builder", "hosting", "wordpress", "mcp"],
-  "icon": "./assets/icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "privacyPolicyUrl": "https://stets.app/privacy",
   "termsOfServiceUrl": "https://stets.app/terms",
-  "supportUrl": "https://stets.app/help"
+  "supportUrl": "https://stets.app/help",
+  "documentationUrl": "https://stets.app/help"
 }
