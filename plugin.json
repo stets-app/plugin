@@ -5,6 +5,11 @@
   "version": "0.1.2",
   "description": "A website builder without a dashboard. Your own AI builds your site.",
   "logo": "assets/icon.svg",
+  "suggestedPrompts": [
+    "Make me a one-page website for my bakery, with the opening hours and a contact form",
+    "Move my WordPress site to Stets, at the same addresses",
+    "Go back to yesterday's version of my site"
+  ],
   "author": {
     "name": "Stets",
     "url": "https://stets.app"
