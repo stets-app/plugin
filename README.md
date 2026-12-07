@@ -47,7 +47,7 @@ Step by step, with pictures: [stets.app/start](https://stets.app/start).
 
 | File | Read by |
 |---|---|
-| `.claude-plugin/plugin.json`, `.claude-plugin/icon.png`, `.claude-plugin/marketplace.json`, `.mcp.json` | Claude Code, Claude's directory, VS Code |
+| `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `.mcp.json` | Claude Code, Claude's directory, VS Code |
 | `plugin.json`, `mcp.json` ([Agent Plugins](https://agent-plugins.org) 1.0) | Cursor, VS Code, OpenAI, Antigravity |
 | `mcp_config.json` | Antigravity (its own format for the MCP server) |
 | `gemini-extension.json` | Gemini CLI |
