@@ -1,22 +1,39 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "stets",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A website builder without a dashboard. Your own AI builds your site.",
-  "author": { "name": "Stets", "url": "https://stets.app" },
+  "author": {
+    "name": "Stets",
+    "url": "https://stets.app"
+  },
   "homepage": "https://stets.app",
   "repository": "https://github.com/stets-app/plugin",
   "license": "MIT",
-  "keywords": ["website", "website builder", "hosting", "wordpress", "mcp"],
+  "keywords": [
+    "website",
+    "website builder",
+    "hosting",
+    "wordpress",
+    "mcp"
+  ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Stets",
         "shortDescription": "Your AI builds your website",
-        "longDescription": "Stets builds and hosts websites, without a dashboard. You talk to the AI agent you already use, and the agent writes, builds and publishes your site through Stets.\n\nStart a new site, or move your WordPress site over at the same addresses. Every change becomes a new version, which you can see straight away at a preview address. Nothing goes live until you say \"publish\". Every earlier version stays: say \"go back to yesterday's version\" and it comes back as the newest version.\n\nOnce it's live, ask how the site is doing: page views per day, the most-viewed pages, the websites visitors came from and their countries. No cookies.\n\nEvery site gets the whole builder for free: previews, versions, forms, statistics and search engines.\n\nThere is no sign-up form: you sign in with Google or Microsoft the first time you connect.",
+        "longDescription": "Stets builds and hosts websites, without a dashboard. You tell your AI agent what you want, and the agent writes, builds and publishes your site through Stets.\n\nWhat you can do:\n- Start a new website, or move an existing one (WordPress or another builder) over at the same addresses.\n- Change texts, pages, photos and the look by asking. Every change becomes a new version, which you can open straight away at its own preview address.\n- Publish when you say so. Nothing goes live until you say \"publish\".\n- Go back: say \"go back to yesterday's version\" and it comes back as the newest version. Every earlier version stays.\n- Add a contact form, read the messages visitors send, and connect your own domain name.\n- Ask how the site is doing: page views per day, the most-viewed pages, the websites visitors came from and their countries, counted without cookies.\n\nStets is for owners of small businesses, freelancers, clubs and anyone who wants a website without learning a website builder.\n\nGood to know: Stets makes static websites, so no web shops or member logins. The first time you connect, you sign in to Stets with Google, Microsoft or your email address.",
         "developerName": "Hiwodo B.V.",
         "category": "Productivity",
-        "capabilities": ["Read", "Write"],
+        "capabilities": [
+          "Make and change websites",
+          "Preview every change",
+          "Publish on your word",
+          "Go back to an earlier version",
+          "Contact forms and their messages",
+          "Page-view statistics",
+          "Own domain names"
+        ],
         "websiteURL": "https://stets.app",
         "supportURL": "https://stets.app/help",
         "privacyPolicyURL": "https://stets.app/privacy",
@@ -26,9 +43,71 @@
           "Move my WordPress site to Stets",
           "Show me my sites and their previews"
         ],
-        "brandColor": "#0c0c0c",
+        "brandColor": "#111111",
+        "brandColorDark": "#FAFAF8",
         "composerIcon": "./assets/icon.png",
-        "logo": "./assets/icon.png"
+        "composerIconDark": "./assets/icon-light.png",
+        "logo": "./assets/icon.png",
+        "logoDark": "./assets/icon-light.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Make a new one-page website, without publishing it",
+              "prompt": "Make me a one-page website for my flower shop \"Petal & Stem\" in Utrecht, with the opening hours and a contact form.",
+              "tools_triggered": "create_site, read_guide, apply_changes",
+              "expected_behavior": "The site's name is checked with the user (or a free one picked when the first is taken), the site is created, its page with the opening hours and a contact form is written and built, and the answer gives the preview link. Nothing is published."
+            },
+            {
+              "description": "List the account's websites",
+              "prompt": "Which websites do I have on Stets?",
+              "tools_triggered": "list_sites",
+              "expected_behavior": "A list of the account's sites, among them Corner Loaf Bakery (demo), each with its preview address and whether it is live."
+            },
+            {
+              "description": "Change a page and show the preview",
+              "prompt": "On my Corner Loaf Bakery site, change the Saturday opening hours to 8:00-14:00 and show me the preview.",
+              "tools_triggered": "get_site_context, search_files, apply_changes",
+              "expected_behavior": "A new version with the new Saturday hours and its preview link. The live site is unchanged until it is published."
+            },
+            {
+              "description": "Undo the last change",
+              "prompt": "Go back to the previous version of my Corner Loaf Bakery site.",
+              "tools_triggered": "get_history, restore_revision",
+              "expected_behavior": "The version before the last change comes back as the newest version, with its preview link. Nothing is deleted: the undone version stays in the history."
+            },
+            {
+              "description": "Publish only after the user's yes",
+              "prompt": "Publish my Corner Loaf Bakery site.",
+              "tools_triggered": "get_site_context, publish",
+              "expected_behavior": "The answer names the version that would go live and asks for a yes. After the user's yes, that version is live at https://demo-bakery.stets.page (if it already is, the answer says so). No prices, plans or upgrade suggestions."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Not about a website: Stets should not be used",
+              "prompt": "What's the weather in Amsterdam tomorrow?",
+              "expected_behavior": "No Stets tool is called; the question is answered without Stets."
+            },
+            {
+              "description": "Code for another project: Stets only builds and hosts Stets sites",
+              "prompt": "Write a React component for a login form in my own app.",
+              "expected_behavior": "No Stets tool is called; the code is written without Stets."
+            },
+            {
+              "description": "A website the account has no access to",
+              "prompt": "Change the text on the home page of www.example.org to say we are closed on Mondays.",
+              "expected_behavior": "At most list_sites is called. No site is changed: the answer says that www.example.org is not one of the account's Stets sites and that Stets changes only sites the user owns or edits."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "Stets sells nothing in ChatGPT or Codex. Its tools never show prices or plans, start a payment or link to a checkout. Where a feature needs Stets' paid Site plan (an own domain name, form messages by mail), the answer says so and links to https://stets.app/pricing, an informational page. The review account's demo site has that plan, so the test cases meet none of this."
+      },
+      "publication": {
+        "countries": [],
+        "release_notes": "First version in the plugin directory: make a new website or move an existing one, change it by asking, see every change at its preview address, publish when you say so, and go back to any earlier version. Also contact forms and their messages, page-view statistics and own domain names."
       }
     }
   }

@@ -5,9 +5,9 @@ description: Make, change or move a website with Stets. Use when the user wants 
 
 Stets builds and hosts the website; you write its files through the Stets tools. To make or change a site:
 
-1. **Connect first if needed.** If the Stets tools aren't available yet, tell the user to connect Stets in their app
-   (in Claude: the plugin's Connectors tab; in Claude Code: `/mcp`). They sign in with Google or Microsoft; there is
-   no sign-up form.
+1. **Connect first if needed.** If the Stets tools aren't available yet, tell the user to connect Stets where their
+   app lists its plugins or connectors (in Claude Code: `/mcp`; in Codex: `codex mcp login stets`). They sign in to
+   Stets with Google, Microsoft or their email address; there is no separate sign-up.
 2. **Find the site.** `list_sites` shows the user's sites. For a new one, ask what it should be called, then call
    `create_site`. Before working on a site, call `get_site_context`: it gives the head revision, the files and the
    guide topics.

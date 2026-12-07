@@ -6,7 +6,7 @@ address, and nothing goes live until you say "publish".
 
 This repository holds two things: the address of Stets' MCP server, `https://stets.app/mcp`, in the formats that AI
 apps read, and one skill that tells the agent how to work with it. There is no code to install. The first time your
-app connects, you sign in with Google or Microsoft.
+app connects, you sign in with Google, Microsoft or your email address.
 
 ## Add Stets to your app
 
