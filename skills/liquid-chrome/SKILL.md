@@ -14,6 +14,14 @@ Two scripts, no dependencies, in `assets/`:
   field (`[data-word-box]`). Copy and rename it; it is the example, not a framework.
 - `example.html`: the smallest page that works. Serve it over http (a module), not as a file.
 
+## On a Stets site (Astro)
+- Put both scripts in `src/scripts/` and start them from a `<script>` in the page: `import { startChrome } from
+  '@/scripts/chrome-page.js'; startChrome();` (Astro bundles it). Big files go over the files endpoint
+  (`get_upload_instructions`), not through apply_changes' content.
+- Or put them in `public/` and start them with `<script type="module" is:inline>` **inside** the layout's slot, never
+  after `</Layout>` (it would land after `</html>`).
+- The camera: site.json `"permissions": ["camera"]` (Stets switches the camera off on every site unless asked).
+
 ## How it is drawn (change these with care)
 1. Rasterise the text per character, fattened by a small stroke (`fat`, 0.02 of the font size).
 2. **Liquid outline:** box-blur the mask and cut at 0.5 (`goo`, 0.03): corners round off, joins get fillets, stroke
