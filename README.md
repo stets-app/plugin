@@ -4,8 +4,8 @@
 and the agent writes, builds and publishes your site through Stets. Every change becomes a new version with a preview
 address, and nothing goes live until you say "publish".
 
-This repository holds two things: the address of Stets' MCP server, `https://stets.app/mcp`, in the formats that AI
-apps read, and one skill that tells the agent how to work with it. There is no code to install. The first time your
+This repository holds the address of Stets' MCP server, `https://stets.app/mcp`, in the formats that AI apps read, a
+skill that tells the agent how to work with it, and Stet's skills: recipes for things worth building on a site. There is no code to install. The first time your
 app connects, you sign in with Google, Microsoft or your email address.
 
 ## Add Stets to your app
@@ -43,6 +43,18 @@ Step by step, with pictures: [stets.app/start](https://stets.app/start).
 - "Move my WordPress site www.example.com to Stets, at the same addresses."
 - "Go back to yesterday's version of my site."
 
+## Stet's skills
+
+Recipes your agent follows to build something special on a site, on Stets or any static page. With the Claude Code
+plugin they come along: in Claude Code they are `stets:<name>`.
+
+| Skill | What it builds | Ask, for example |
+|---|---|---|
+| `liquid-chrome` | a word in liquid, mirror-like chrome (WebGL) that visitors can touch, pull drops out of, retype, and see themselves in with their camera | "Make our client's name a liquid-chrome wordmark that visitors can touch." |
+
+Added Stets with `claude mcp add` before? Remove that one first (`claude mcp remove stets`), or you'll have Stets twice:
+the plugin brings its own connection.
+
 ## What's in here
 
 | File | Read by |
@@ -52,6 +64,7 @@ Step by step, with pictures: [stets.app/start](https://stets.app/start).
 | `mcp_config.json` | Antigravity (its own format for the MCP server) |
 | `gemini-extension.json` | Gemini CLI |
 | `skills/stets/SKILL.md` | the apps that load skills: the order of work (connect, find the site, read the guide, change, preview, publish on a yes) |
+| `skills/liquid-chrome/` | the same apps: the liquid-chrome recipe, its two scripts and a minimal example page |
 
 ## What it runs and sends
 

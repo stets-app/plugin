@@ -1,7 +1,7 @@
 {
   "name": "stets",
   "displayName": "Stets",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "A website builder without a dashboard. Your own AI builds your site.",
   "author": { "name": "Stets", "url": "https://stets.app" },
   "homepage": "https://stets.app",

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liquid chrome</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..700&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; background: #f1f0ec; font-family: "Inter Tight", system-ui, sans-serif; }
+  section { min-height: 100svh; display: grid; place-items: center; overflow: hidden; padding: 40px 20px; }
+  .wordmark { position: relative; display: inline-block; white-space: nowrap; font-size: clamp(104px, 23vw, 330px); line-height: .95; font-weight: 650; letter-spacing: 0.04em; padding-right: .04em;
+    color: transparent; background: linear-gradient(180deg, #fbfbfc 0%, #c9ccd3 38%, #17171b 47%, #cfc7ba 53%, #a79e90 100%); -webkit-background-clip: text; background-clip: text; }
+  .wordmark.lc-on { background: none; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+</style></head>
+<body>
+  <section><h1 class="wordmark" data-chrome="light">Chrome.</h1></section>
+  <script type="module">import { startChrome } from './chrome-page.js'; startChrome();</script>
+</body></html>
